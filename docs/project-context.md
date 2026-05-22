@@ -31,6 +31,8 @@ Main commands:
 .venv/bin/bobthebot-mcp
 ```
 
+The CLI help also exposes friendly aliases such as `run`, `quit`, `task`, and `auth`; prefer the explicit command names in docs and scripts.
+
 Equivalent module forms:
 
 ```bash
@@ -85,7 +87,7 @@ Important current tool names:
 
 There are two distinct runtime paths:
 
-1. Managed standalone RuneLite: `bobthebot-run start` starts Xvfb on `BOBTHEBOT_DISPLAY` or `:99`, then launches `osbc/RuneLite.jar`. This does not solve Jagex Account launcher compatibility by itself.
+1. Managed standalone RuneLite: `.venv/bin/bobthebot-run start` starts Xvfb on `BOBTHEBOT_DISPLAY` or `:99`, then launches `osbc/RuneLite.jar`. This does not solve Jagex Account launcher compatibility by itself.
 2. Working Bolt/Jagex path: `scripts/isolated_bolt_demo.sh start` starts Xvfb on `:98`, launches local Bolt with `--no-sandbox`, and uses Bolt's saved Jagex session to launch RuneLite. This is the demoable path reached in May 2026.
 
 For Jagex Accounts, standalone RuneLite email/password login failed with the client message that upgraded Jagex Accounts must log in through the Jagex Launcher. Use Bolt for those accounts.
@@ -133,6 +135,12 @@ bash -n scripts/isolated_bolt_demo.sh
 scripts/isolated_bolt_demo.sh status
 ```
 
+Optional type check, only if `pyright` is installed in the venv:
+
+```bash
+.venv/bin/python -m pyright bobthebot/
+```
+
 System prerequisites for the Bolt demo:
 
 ```bash
@@ -141,6 +149,7 @@ command -v import
 command -v xdotool
 command -v chafa
 command -v xdpyinfo
+command -v google-chrome
 java -version
 ```
 

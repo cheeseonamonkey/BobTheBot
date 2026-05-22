@@ -38,6 +38,7 @@ command -v import
 command -v xdotool
 command -v chafa
 command -v java
+command -v google-chrome
 ```
 
 ## Current Entry Points
@@ -78,6 +79,13 @@ Runtime:
 bob_status, bob_backend_list, bob_runtime_status, bob_start_runtime, bob_stop_runtime, bob_set_backend
 ```
 
+Engine/tasks:
+
+```text
+bob_engine_start, bob_engine_stop, bob_engine_pause, bob_engine_resume,
+bob_task_list, bob_task_schema, bob_set_task
+```
+
 Auth:
 
 ```text
@@ -116,6 +124,8 @@ Use managed standalone RuneLite only for process/backend work:
 .venv/bin/bobthebot-run start
 .venv/bin/bobthebot-run stop
 ```
+
+`run` and `quit` are CLI aliases for `start` and `stop`; docs should prefer `start`/`stop` because those are the concrete commands.
 
 Use isolated Bolt for the real Jagex Account demo:
 
@@ -194,7 +204,7 @@ BOBTHEBOT_DISPLAY=:98 .venv/bin/python -m bobthebot.cli --backend x11-cv observe
 
 - `ModuleNotFoundError: websockets`: install into `.venv` and use `.venv/bin/python`.
 - CLI observes `:99`: export or prefix `BOBTHEBOT_DISPLAY=:98`.
-- `xdpyinfo=unavailable`: Xvfb is not running or wrong display.
+- `xdpyinfo=unavailable`: usually means Xvfb is stopped or the wrong display is targeted; `command -v xdpyinfo` distinguishes a missing binary from a stopped display.
 - Bolt exits immediately: relaunch with `--no-sandbox`.
 - Members-only error after `Play Now`: switch to a free world; `301` worked.
 - No Bolt character: open character dropdown and choose `New Character`, or select existing character.

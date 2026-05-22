@@ -39,6 +39,7 @@ Do not write passwords or verification codes into this repo. The deterministic r
 - `import` from ImageMagick
 - `xdotool`
 - `chafa` for terminal viewing
+- `xdpyinfo` from `x11-utils` for display health checks
 
 On Debian/Ubuntu, the missing pieces were:
 
@@ -114,6 +115,18 @@ DISPLAY=:98 xdpyinfo >/dev/null
 ```
 
 Expected result: `xdpyinfo` exits `0`, Bolt stays running, and the launcher window exists on `:98`.
+
+Script knobs, when the fixed demo defaults are not right:
+
+```bash
+BOBTHEBOT_ROOT=/path/to/BobTheBot scripts/isolated_bolt_demo.sh status
+BOBTHEBOT_DEMO_DISPLAY=:97 scripts/isolated_bolt_demo.sh start
+BOBTHEBOT_DEMO_SIZE=1200x800x24 scripts/isolated_bolt_demo.sh start
+BOBTHEBOT_DEMO_VIEW_SIZE=140x50 scripts/isolated_bolt_demo.sh watch
+BOBTHEBOT_DEMO_WATCH_SECONDS=1 scripts/isolated_bolt_demo.sh watch
+```
+
+The supported script commands are `start`, `status`, `capture`, `watch`, and `stop`.
 
 ## View loop
 
@@ -342,15 +355,16 @@ If the character already exists, select that character in Bolt instead of `New C
 3. `.runtime/bolt/bolt-launcher/bolt` exists.
 4. `~/.local/share/bolt-launcher/creds` exists and belongs to the current user.
 5. `scripts/isolated_bolt_demo.sh start` reports Xvfb and Bolt running.
-6. `scripts/isolated_bolt_demo.sh watch` shows the isolated display in-terminal.
-7. Every repo CLI command includes `BOBTHEBOT_DISPLAY=:98` and `--backend x11-cv`.
-8. The user desktop `:0` is not used unless the user explicitly needs to handle login/security in a visible app.
+6. `scripts/isolated_bolt_demo.sh capture` writes `.runtime/logs/demo-current.png`.
+7. `scripts/isolated_bolt_demo.sh watch` shows the isolated display in-terminal.
+8. Every repo CLI command includes `BOBTHEBOT_DISPLAY=:98` and `--backend x11-cv`.
+9. The user desktop `:0` is not used unless the user explicitly needs to handle login/security in a visible app.
 
 ## Common failures
 
 - If `python3 -m bobthebot.cli ...` tries `:99`, set `BOBTHEBOT_DISPLAY=:98`.
 - If `python3 -m bobthebot.cli ...` cannot import `websockets`, install the repo into `.venv` and use `.venv/bin/python`.
-- If `import` or `xdpyinfo` cannot open the display, the Xvfb process died; restart it.
+- If `import` or `xdpyinfo` cannot open the display, Xvfb is stopped or the wrong display is targeted. Use `command -v xdpyinfo` to distinguish a missing binary from a stopped display.
 - If Bolt aborts with sandbox errors, relaunch it with `--no-sandbox`.
 - If RuneLite stops on `Play Now` with a members-only error, switch worlds.
 - If setup stops on display-name entry, use a short available suggestion and confirm it.
