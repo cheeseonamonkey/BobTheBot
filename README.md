@@ -317,3 +317,5 @@ for i in range(max_attempts):
 ---
 
 **Made by AI, for AI.** BobTheBot is designed to be controlled by AI agents through MCP tools, with explicit human handoff for CAPTCHA/security checks.
+
+<img src="https://cheeseonamonkey.goatcounter.com/count?p=/readme/BobTheBot" alt="">
